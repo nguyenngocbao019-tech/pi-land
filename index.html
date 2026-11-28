@@ -22,32 +22,39 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col font-sans pb-24">
 
-    <!-- HEADER / TOP BAR WITH APP AVATAR UPLOAD -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
-        <div class="flex items-center space-x-3">
-            <button onclick="toggleSidebar()" class="text-slate-600 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 transition">
+    <!-- HEADER / TOP BAR WITH CENTERED APP AVATAR UPLOAD -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-4 py-3 flex items-center justify-between shadow-sm gap-2">
+        <div class="flex items-center space-x-2 min-w-0">
+            <button onclick="toggleSidebar()" class="text-slate-600 hover:text-slate-900 p-2 rounded-xl hover:bg-slate-100 transition shrink-0">
                 <i class="fa-solid fa-bars text-xl"></i>
             </button>
-            <div class="flex items-center space-x-2.5">
-                <div class="relative group cursor-pointer" onclick="document.getElementById('appAvatarInput').click()" title="Bấm để đổi ảnh đại diện App">
-                    <img id="appAvatarImg" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=150&q=80" class="w-10 h-10 rounded-2xl object-cover shadow-md border-2 border-emerald-500">
-                    <div class="absolute inset-0 bg-black/40 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition text-white text-[10px]">
-                        <i class="fa-solid fa-camera"></i>
-                    </div>
-                </div>
-                <input type="file" id="appAvatarInput" accept="image/*" class="hidden" onchange="updateAppAvatar(event)">
-
-                <div class="cursor-pointer" onclick="switchTab('home')">
-                    <h1 class="font-bold text-base leading-tight text-slate-900">GlobalX App</h1>
-                    <span class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Public Feed & Escrow</span>
-                </div>
+            <div class="cursor-pointer hidden sm:block truncate" onclick="switchTab('home')">
+                <h1 class="font-bold text-sm leading-tight text-slate-900">GlobalX App</h1>
+                <span class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Public Feed & Escrow</span>
             </div>
         </div>
 
-        <div class="flex items-center space-x-2">
+        <!-- ẢNH ĐẠI DIỆN DI CHUYỂN RA GIỮA MÀN HÌNH TRÊN CÙNG (KHÔNG KÉN ẢNH) -->
+        <div class="flex items-center justify-center space-x-2.5 mx-auto">
+            <div class="relative group cursor-pointer p-0.5 rounded-2xl bg-gradient-to-tr from-sky-400 via-amber-400 via-orange-400 via-rose-400 to-purple-500 shadow-md" onclick="document.getElementById('appAvatarInput').click()" title="Bấm để đổi ảnh đại diện App (không kén ảnh)">
+                <img id="appAvatarImg" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=150&q=80" class="w-11 h-11 rounded-2xl object-cover bg-white border-2 border-white">
+                <div class="absolute inset-0 bg-black/40 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition text-white text-[11px]">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+            </div>
+            <input type="file" id="appAvatarInput" class="hidden" onchange="updateAppAvatar(event)">
+            <div class="cursor-pointer text-left" onclick="switchTab('home')">
+                <div class="font-extrabold text-sm sm:text-base leading-tight bg-gradient-to-r from-sky-600 via-amber-600 via-orange-500 to-purple-600 bg-clip-text text-transparent">
+                    GlobalX App
+                </div>
+                <span class="text-[10px] text-slate-500 font-semibold block">Ảnh Đại Diện Giữa Màn Hình</span>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-2 shrink-0">
             <button onclick="switchTab('wallet')" class="flex items-center space-x-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full text-xs hover:border-emerald-500 transition shadow-sm">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="headerWalletAddr" class="font-mono text-slate-700">0x71...84a2</span>
+                <span id="headerWalletAddr" class="font-mono text-slate-700 hidden md:inline">0x71...84a2</span>
                 <span class="text-emerald-600 font-semibold" id="headerBalance">1,250.00 Pi</span>
             </button>
         </div>
@@ -63,38 +70,38 @@
         <div class="p-4 overflow-y-auto flex-1 space-y-4 text-sm">
             <div class="space-y-1">
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Danh Mục Cấp 1 (7 Mục)</span>
-                <a href="#" onclick="filterByCategory('all'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                <a href="#" data-sidebar-key="all" onclick="navigateSidebarItem('all', event)" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
                     <span><i class="fa-solid fa-layer-group w-6 text-emerald-600"></i> Tất cả danh mục công khai</span>
                     <span class="text-xs bg-slate-200 px-2.5 py-0.5 rounded-full text-slate-600 font-bold" id="countAll">0</span>
                 </a>
-                <a href="#" onclick="filterByCategory('Bất Động Sản'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                <a href="#" data-sidebar-key="bds" onclick="navigateSidebarItem('bds', event)" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
                     <span><i class="fa-solid fa-house-chimney w-6 text-blue-500"></i> Nhà Cửa & BĐS</span>
                 </a>
-                <a href="#" onclick="filterByCategory('Xe Cộ'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                <a href="#" data-sidebar-key="xe" onclick="navigateSidebarItem('xe', event)" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
                     <span><i class="fa-solid fa-car w-6 text-amber-500"></i> Xe Cộ & Siêu Xe</span>
                 </a>
-                <a href="#" onclick="filterByCategory('Đồ Cổ & Đá Quý'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                <a href="#" data-sidebar-key="doco" onclick="navigateSidebarItem('doco', event)" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
                     <span><i class="fa-solid fa-gem w-6 text-purple-500"></i> Đồ Cổ & Đá Quý</span>
                 </a>
-                <a href="#" onclick="filterByCategory('Nông Sản & Hàng Sỉ'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                <a href="#" data-sidebar-key="nongsan" onclick="navigateSidebarItem('nongsan', event)" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
                     <span><i class="fa-solid fa-wheat-awn w-6 text-emerald-500"></i> Nông Sản & Lương Thực</span>
                 </a>
-                <a href="#" onclick="filterByCategory('Chợ Tạp Hóa'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                <a href="#" data-sidebar-key="taphoa" onclick="navigateSidebarItem('taphoa', event)" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
                     <span><i class="fa-solid fa-store w-6 text-orange-500"></i> Chợ Tạp Hóa & Tiêu Dùng</span>
                 </a>
-                <a href="#" onclick="filterByCategory('Dịch Vụ & Việc Làm'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                <a href="#" data-sidebar-key="dichvu" onclick="navigateSidebarItem('dichvu', event)" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
                     <span><i class="fa-solid fa-briefcase w-6 text-cyan-600"></i> Dịch Vụ & Lao Động</span>
                 </a>
-                <a href="#" onclick="filterByCategory('Crypto & Web3'); toggleSidebar();" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
-                    <span><i class="fa-solid fa-coins w-6 text-yellow-500"></i> Crypto & Tài Sản Số</span>
-                    https://nguyenngocbao019-tech.github.io/HTTP-.1.11x418/
+                <a href="#" data-sidebar-key="crypto" onclick="navigateSidebarItem('crypto', event)" class="flex flex-col p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                    <span class="flex items-center"><i class="fa-solid fa-coins w-6 text-yellow-500"></i> Crypto & Tài Sản Số</span>
+                    <span class="text-[11px] text-sky-600 break-all pl-6 mt-0.5">https://nguyenngocbao019-tech.github.io/HTTP-.1.11x418/</span>
                 </a>
             </div>
             <div class="border-t border-slate-200 pt-4 space-y-2">
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hệ Thống Quản Lý</span>
-                <button onclick="switchTab('wallet'); toggleSidebar();" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-wallet mr-2 text-emerald-600"></i> Ví Đa Chuỗi Web3</button>
-                <button onclick="switchTab('orders'); toggleSidebar();" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-receipt mr-2 text-blue-500"></i> Quản Lý Ký Quỹ & Đơn Hàng</button>
-                <button onclick="switchTab('settings'); toggleSidebar();" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-gear mr-2 text-slate-500"></i> Cài Đặt Hệ Thống</button>
+                <button data-sidebar-key="wallet" onclick="navigateSidebarItem('wallet', event)" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-wallet mr-2 text-emerald-600"></i> Ví Đa Chuỗi Web3</button>
+                <button data-sidebar-key="orders" onclick="navigateSidebarItem('orders', event)" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-receipt mr-2 text-blue-500"></i> Quản Lý Ký Quỹ & Đơn Hàng</button>
+                <button data-sidebar-key="settings" onclick="navigateSidebarItem('settings', event)" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-gear mr-2 text-slate-500"></i> Cài Đặt Hệ Thống</button>
             </div>
         </div>
     </aside>
@@ -104,9 +111,9 @@
 
         <!-- TAB 1: HOMEPAGE / PUBLIC MARKETPLACE FEED -->
         <section id="tab-home" class="space-y-6">
-            <div class="bg-gradient-to-r from-white via-slate-50 to-emerald-50 border border-slate-200 rounded-2xl p-6 shadow-sm relative overflow-hidden">
+            <div class="bg-gradient-to-r from-sky-50 via-amber-50 to-purple-50 border border-slate-200 rounded-2xl p-6 shadow-sm relative overflow-hidden">
                 <div class="relative z-10 space-y-4">
-                    <div class="inline-flex items-center space-x-2 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full text-emerald-700 text-xs font-medium">
+                    <div class="inline-flex items-center space-x-2 bg-white/90 border border-slate-200 px-3 py-1 rounded-full text-emerald-700 text-xs font-medium shadow-sm">
                         <i class="fa-solid fa-globe"></i> <span>Bảng Tin Công Khai Toàn Cầu (Public Feed)</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Trung Tâm Giao Dịch Đăng Bài Công Khai</h2>
@@ -117,6 +124,16 @@
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
                             <input type="text" id="searchInput" oninput="filterProducts()" placeholder="Tìm kiếm sản phẩm, siêu xe, bất động sản..." class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-500 shadow-sm">
                         </div>
+                        <select id="colorFilter" onchange="filterProducts()" class="bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 shadow-sm">
+                            <option value="all">Mọi màu sắc</option>
+                            <option value="Đỏ">Màu Đỏ</option>
+                            <option value="Xanh">Màu Xanh</option>
+                            <option value="Vàng">Màu Vàng</option>
+                            <option value="Cam">Màu Cam</option>
+                            <option value="Tím">Màu Tím</option>
+                            <option value="Trắng">Màu Trắng</option>
+                            <option value="Đen">Màu Đen</option>
+                        </select>
                         <select id="currencyFilter" onchange="filterProducts()" class="bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 shadow-sm">
                             <option value="all">Tất cả tiền tệ</option>
                             <option value="Pi">Pi Network</option>
@@ -163,6 +180,32 @@
                         <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center text-xl group-hover:scale-110 transition"><i class="fa-solid fa-coins"></i></div>
                         <span class="text-xs font-semibold text-slate-800 block">Crypto P2P</span>
                     </button>
+                </div>
+            </div>
+
+            <!-- BỔ SUNG: MỤC CHÍNH XE CỘ ĐỦ MÀU SẮC, ĐẦY ĐỦ & NHIỀU TIỆN ÍCH KHÔNG GIỚI HẠN -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-800">
+                        <i class="fa-solid fa-car-side text-amber-500 mr-1.5"></i>Kho Xe Cộ Đủ Màu Sắc & Tiện Ích Không Giới Hạn
+                    </span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="quickColorFilter('all')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Tất cả màu</button>
+                        <button onclick="quickColorFilter('Đỏ')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 hover:bg-rose-200 transition">● Đỏ</button>
+                        <button onclick="quickColorFilter('Xanh')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-700 hover:bg-sky-200 transition">● Xanh</button>
+                        <button onclick="quickColorFilter('Vàng')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 transition">● Vàng</button>
+                        <button onclick="quickColorFilter('Cam')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-700 hover:bg-orange-200 transition">● Cam</button>
+                        <button onclick="quickColorFilter('Tím')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-700 hover:bg-purple-200 transition">● Tím</button>
+                        <button onclick="quickColorFilter('Trắng')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 transition">○ Trắng</button>
+                        <button onclick="quickColorFilter('Đen')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-white hover:bg-slate-700 transition">● Đen</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button onclick="filterByCategory('Xe Cộ')" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 font-medium hover:bg-amber-100 transition"><i class="fa-solid fa-car mr-1"></i>Xem toàn bộ Xe Cộ & Siêu Xe</button>
+                    <button onclick="quickUtilitySearch('Camera 360')" class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 font-medium hover:bg-sky-100 transition"><i class="fa-solid fa-video mr-1"></i>Camera 360 & Cảm biến</button>
+                    <button onclick="quickUtilitySearch('Massage')" class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 font-medium hover:bg-purple-100 transition"><i class="fa-solid fa-couch mr-1"></i>Ghế Massage & Nội thất</button>
+                    <button onclick="quickUtilitySearch('Sạc nhanh')" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-medium hover:bg-emerald-100 transition"><i class="fa-solid fa-charging-station mr-1"></i>Xe điện & Sạc nhanh</button>
+                    <button onclick="openPostModal()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-medium hover:bg-rose-100 transition"><i class="fa-solid fa-plus mr-1"></i>Đăng thêm xe & tiện ích</button>
                 </div>
             </div>
 
@@ -309,10 +352,14 @@
                         </select>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Mức Giá Thực Tế</label>
                         <input type="text" id="pPrice" required placeholder="Ví dụ: 12,500 hoặc 7.5 Tỷ" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">Màu Sắc</label>
+                        <input type="text" id="pColor" placeholder="Đỏ, Xanh, Vàng, Cam, Tím..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Khu Vực / Địa Điểm</label>
@@ -324,13 +371,13 @@
                     <input type="text" id="pWalletAddr" required placeholder="Nhập địa chỉ ví nhận thanh toán (0x... hoặc Pi Wallet)..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500 font-mono text-xs">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Tải Hình Ảnh Sản Phẩm Lên (Tối đa 5 ảnh)</label>
-                    <input type="file" id="pImageFileInput" accept="image/*" multiple class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-700 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer">
-                    <span class="text-[10px] text-slate-400 mt-1 block">Chọn tối đa 5 ảnh trực tiếp từ thiết bị của bạn.</span>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Tải Hình Ảnh Sản Phẩm Lên (Không giới hạn số lượng & định dạng)</label>
+                    <input type="file" id="pImageFileInput" multiple class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-700 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer">
+                    <span class="text-[10px] text-slate-400 mt-1 block">Chọn trực tiếp từ thiết bị, không giới hạn số lượng và không kén ảnh.</span>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Mô Tả Chi Tiết</label>
-                    <textarea id="pDesc" rows="3" placeholder="Thông tin chi tiết tình trạng, giấy tờ, bảo hành..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500"></textarea>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Mô Tả Chi Tiết & Tiện Ích</label>
+                    <textarea id="pDesc" rows="3" placeholder="Thông tin chi tiết tình trạng, màu sắc, tiện ích xe/sản phẩm, giấy tờ, bảo hành..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500"></textarea>
                 </div>
                 <div class="flex justify-end space-x-3 pt-2">
                     <button type="button" onclick="closePostModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl">Hủy</button>
@@ -343,25 +390,81 @@
     <!-- JAVASCRIPT APPLICATION LOGIC WITH PUBLIC STORAGE SYNC -->
     <script>
         let defaultProducts = [
-            { id: 1, name: 'Ferrari 488 Spider V8', category: 'Xe Cộ', price: '7.8 Tỷ', currency: 'VND', location: 'Hồ Chí Minh', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe thể thao đỉnh cao, giá thực tế, giấy tờ chính hãng.' },
-            { id: 2, name: 'Toyota Land Cruiser VXR 3.5L', category: 'Xe Cộ', price: '4.2 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x99a1...12c4', images: ['https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80'], desc: 'Xe mới 100%, full option, giao ngay.' },
-            { id: 3, name: 'Mercedes-Benz S450 Luxury', category: 'Xe Cộ', price: '4.9 Tỷ', currency: 'VND', location: 'Hà Nội', walletAddr: '0x44f2...77e9', images: ['https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80'], desc: 'Đẳng cấp thương gia, nội thất da cao cấp.' },
-            { id: 4, name: 'Nhà Phố Thương Mại Ninh Kiều', category: 'Bất Động Sản', price: '5.5 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80'], desc: 'Sổ hồng riêng, mặt tiền kinh doanh sầm uất.' },
-            { id: 5, name: 'Lư Hương Đồ Cổ Minh Triều', category: 'Đồ Cổ & Đá Quý', price: '350', currency: 'USD', location: 'Hà Nội', walletAddr: '0x88b2...11f3', images: ['https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'], desc: 'Đồ sưu tầm quý hiếm, hoa văn tinh xảo.' },
-            { id: 6, name: 'Gạo Sạch Hữu Cơ Miền Tây 50kg', category: 'Nông Sản & Hàng Sỉ', price: '1,200,000', currency: 'VND', location: 'An Giang', walletAddr: '0x55c3...99a1', images: ['https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'], desc: 'Gạo thơm đặc sản, chuẩn tiêu chuẩn xuất khẩu.' }
+            { id: 1, name: 'Ferrari 488 Spider V8', category: 'Xe Cộ', color: 'Đỏ', price: '7.8 Tỷ', currency: 'VND', location: 'Hồ Chí Minh', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe thể thao màu đỏ, giá thực tế, giấy tờ chính hãng, tiện ích Camera 360 & nâng gầm.' },
+            { id: 2, name: 'Toyota Land Cruiser VXR 3.5L', category: 'Xe Cộ', color: 'Trắng', price: '4.2 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x99a1...12c4', images: ['https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80'], desc: 'Xe mới 100%, màu trắng ngọc trai, full option, Ghế Massage, tủ lạnh mini, giao ngay.' },
+            { id: 3, name: 'Mercedes-Benz S450 Luxury', category: 'Xe Cộ', color: 'Đen', price: '4.9 Tỷ', currency: 'VND', location: 'Hà Nội', walletAddr: '0x44f2...77e9', images: ['https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80'], desc: 'Đẳng cấp thương gia màu đen, nội thất da cao cấp, Ghế Massage, Camera 360, rèm điện.' },
+            { id: 4, name: 'Porsche Taycan Turbo', category: 'Xe Cộ', color: 'Xanh', price: '5.6 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80'], desc: 'Xe điện màu xanh nổi bật, Sạc nhanh, màn hình giải trí, Camera 360 & hỗ trợ lái.' },
+            { id: 5, name: 'Lamborghini Huracan EVO', category: 'Xe Cộ', color: 'Vàng', price: '13.5 Tỷ', currency: 'VND', location: 'Hồ Chí Minh', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe màu vàng rực rỡ, nhiều chế độ lái, phanh gốm carbon, tiện ích thể thao đầy đủ.' },
+            { id: 6, name: 'McLaren 720S Spider', category: 'Xe Cộ', color: 'Cam', price: '14.2 Tỷ', currency: 'VND', location: 'Đà Nẵng', walletAddr: '0x32d1...65b8', images: ['https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe màu cam cá tính, cửa cánh chim, khung carbon, Camera 360 & tiện ích toàn diện.' },
+            { id: 7, name: 'BMW M4 Competition', category: 'Xe Cộ', color: 'Tím', price: '4.6 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80'], desc: 'Xe thể thao màu tím độc bản, HUD kính lái, Ghế Massage, Camera 360 & tiện ích lái thông minh.' },
+            { id: 8, name: 'Nhà Phố Thương Mại Ninh Kiều', category: 'Bất Động Sản', color: 'Trắng', price: '5.5 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80'], desc: 'Sổ hồng riêng, mặt tiền kinh doanh sầm uất.' },
+            { id: 9, name: 'Lư Hương Đồ Cổ Minh Triều', category: 'Đồ Cổ & Đá Quý', color: 'Vàng', price: '350', currency: 'USD', location: 'Hà Nội', walletAddr: '0x88b2...11f3', images: ['https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'], desc: 'Đồ sưu tầm quý hiếm, hoa văn tinh xảo.' },
+            { id: 10, name: 'Gạo Sạch Hữu Cơ Miền Tây 50kg', category: 'Nông Sản & Hàng Sỉ', color: 'Xanh', price: '1,200,000', currency: 'VND', location: 'An Giang', walletAddr: '0x55c3...99a1', images: ['https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'], desc: 'Gạo thơm đặc sản, chuẩn tiêu chuẩn xuất khẩu.' }
         ];
 
         let products = JSON.parse(localStorage.getItem('globalx_public_products')) || defaultProducts;
         let currentFilterCategory = 'all';
 
+        // Cấu hình nối/điều hướng cho các mục ở menu bên trái
+        const sidebarLinksConfig = {
+            all:      { category: 'all', url: '', target: '_self' },
+            bds:      { category: 'Bất Động Sản', url: '', target: '_self' },
+            xe:       { category: 'Xe Cộ', url: '', target: '_self' },
+            doco:     { category: 'Đồ Cổ & Đá Quý', url: '', target: '_self' },
+            nongsan:  { category: 'Nông Sản & Hàng Sỉ', url: '', target: '_self' },
+            taphoa:   { category: 'Chợ Tạp Hóa', url: '', target: '_self' },
+            dichvu:   { category: 'Dịch Vụ & Việc Làm', url: '', target: '_self' },
+            crypto:   { category: 'Crypto & Web3', url: '', target: '_self' },
+            wallet:   { tab: 'wallet', url: '', target: '_self' },
+            orders:   { tab: 'orders', url: '', target: '_self' },
+            settings: { tab: 'settings', url: '', target: '_self' }
+        };
+
+        function navigateSidebarItem(key, event) {
+            if (event) event.preventDefault();
+            const item = sidebarLinksConfig[key];
+            if (!item) return;
+
+            toggleSidebar();
+
+            if (item.url && item.url.trim() !== '') {
+                if (item.target === '_blank') {
+                    window.open(item.url, '_blank', 'noopener,noreferrer');
+                } else {
+                    window.location.href = item.url;
+                }
+                return;
+            }
+
+            if (typeof item.category === 'string') {
+                filterByCategory(item.category);
+            } else if (typeof item.tab === 'string') {
+                switchTab(item.tab);
+            }
+        }
+
+        function bindSidebarUrl(key, url, newTab = false) {
+            if (!sidebarLinksConfig[key]) return;
+            sidebarLinksConfig[key].url = url || '';
+            sidebarLinksConfig[key].target = newTab ? '_blank' : '_self';
+        }
+
         window.onload = function() {
+            const savedAvatar = localStorage.getItem('globalx_app_avatar');
+            if (savedAvatar) {
+                document.getElementById('appAvatarImg').src = savedAvatar;
+            }
             renderProducts();
             renderMyListings();
             updateCounts();
         };
 
         function saveToPublicStorage() {
-            localStorage.setItem('globalx_public_products', JSON.stringify(products));
+            try {
+                localStorage.setItem('globalx_public_products', JSON.stringify(products));
+            } catch (err) {
+                console.warn('Không thể lưu vào localStorage:', err);
+            }
         }
 
         function switchTab(tabId) {
@@ -398,16 +501,32 @@
             switchTab('home');
         }
 
+        function quickColorFilter(colorName) {
+            const colorSelect = document.getElementById('colorFilter');
+            if (colorSelect) colorSelect.value = colorName;
+            renderProducts();
+        }
+
+        function quickUtilitySearch(term) {
+            const searchEl = document.getElementById('searchInput');
+            if (searchEl) searchEl.value = term;
+            filterByCategory('Xe Cộ');
+        }
+
         function filterProducts() {
             renderProducts();
         }
 
+        // Tải ảnh đại diện không kén ảnh
         function updateAppAvatar(event) {
             const file = event.target.files[0];
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     document.getElementById('appAvatarImg').src = e.target.result;
+                    try {
+                        localStorage.setItem('globalx_app_avatar', e.target.result);
+                    } catch (_) {}
                     alert('Đã cập nhật ảnh đại diện ứng dụng thành công!');
                 }
                 reader.readAsDataURL(file);
@@ -418,12 +537,15 @@
             const grid = document.getElementById('productGrid');
             const keyword = document.getElementById('searchInput').value.toLowerCase();
             const currencyVal = document.getElementById('currencyFilter').value;
+            const colorVal = document.getElementById('colorFilter') ? document.getElementById('colorFilter').value : 'all';
 
             const filtered = products.filter(p => {
                 const matchCat = currentFilterCategory === 'all' || p.category === currentFilterCategory;
-                const matchSearch = p.name.toLowerCase().includes(keyword) || p.desc.toLowerCase().includes(keyword) || p.location.toLowerCase().includes(keyword);
+                const itemColor = (p.color || '').toLowerCase();
+                const matchColor = colorVal === 'all' || itemColor.includes(colorVal.toLowerCase()) || p.name.toLowerCase().includes(colorVal.toLowerCase()) || p.desc.toLowerCase().includes(colorVal.toLowerCase());
+                const matchSearch = p.name.toLowerCase().includes(keyword) || p.desc.toLowerCase().includes(keyword) || p.location.toLowerCase().includes(keyword) || itemColor.includes(keyword);
                 const matchCurr = currencyVal === 'all' || p.currency === currencyVal;
-                return matchCat && matchSearch && matchCurr;
+                return matchCat && matchColor && matchSearch && matchCurr;
             });
 
             document.getElementById('productCountLabel').innerText = `Hiển thị ${filtered.length} mục`;
@@ -435,11 +557,13 @@
 
             grid.innerHTML = filtered.map(p => {
                 const mainImg = (p.images && p.images.length > 0) ? p.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80';
+                const colorBadge = p.color ? `<span class="absolute top-2.5 right-2.5 bg-white/95 backdrop-blur border border-slate-200 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">${p.color}</span>` : '';
                 return `
                     <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-emerald-500/50 transition flex flex-col group shadow-sm">
                         <div class="relative h-48 overflow-hidden bg-slate-100">
                             <img src="${mainImg}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <span class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur border border-slate-200 text-emerald-600 text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm">${p.category}</span>
+                            ${colorBadge}
                             <span class="absolute bottom-2.5 right-2.5 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow">Công Khai</span>
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
@@ -508,6 +632,7 @@
                     document.getElementById('pCategory').value = item.category;
                     document.getElementById('pCurrency').value = item.currency;
                     document.getElementById('pPrice').value = item.price;
+                    document.getElementById('pColor').value = item.color || '';
                     document.getElementById('pLocation').value = item.location;
                     document.getElementById('pWalletAddr').value = item.walletAddr || '';
                     document.getElementById('pDesc').value = item.desc;
@@ -531,8 +656,7 @@
             let imageList = [];
 
             if (fileInput.files && fileInput.files.length > 0) {
-                const maxFiles = Math.min(fileInput.files.length, 5);
-                for (let i = 0; i < maxFiles; i++) {
+                for (let i = 0; i < fileInput.files.length; i++) {
                     imageList.push(URL.createObjectURL(fileInput.files[i]));
                 }
             } else {
@@ -543,6 +667,7 @@
                 id: editId ? parseInt(editId) : Date.now(),
                 name: document.getElementById('pName').value,
                 category: document.getElementById('pCategory').value,
+                color: document.getElementById('pColor').value.trim(),
                 currency: document.getElementById('pCurrency').value,
                 price: document.getElementById('pPrice').value,
                 location: document.getElementById('pLocation').value,
@@ -595,4 +720,4 @@
         }
     </script>
 </body>
-</html
+</html>
