@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlobalX - Siêu Ứng Dụng Giao Dịch Toàn Cầu</title>
+    <title>GlobalX - Siêu Ứng Dụng Giao Dịch Thuần Pi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -30,7 +30,7 @@
             </button>
             <div class="cursor-pointer hidden sm:block truncate" onclick="switchTab('home')">
                 <h1 class="font-bold text-sm leading-tight text-slate-900">GlobalX App</h1>
-                <span class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Public Feed & Escrow</span>
+                <span class="text-[10px] text-emerald-600 uppercase tracking-wider font-semibold">100% Pi Network Ecosystem</span>
             </div>
         </div>
 
@@ -47,14 +47,14 @@
                 <div class="font-extrabold text-sm sm:text-base leading-tight bg-gradient-to-r from-sky-600 via-amber-600 via-orange-500 to-purple-600 bg-clip-text text-transparent">
                     GlobalX App
                 </div>
-                <span class="text-[10px] text-slate-500 font-semibold block">Ảnh Đại Diện Giữa Màn Hình</span>
+                <span class="text-[10px] text-slate-500 font-semibold block">Giao Dịch Thuần Pi (5–9 Pi)</span>
             </div>
         </div>
 
         <div class="flex items-center space-x-2 shrink-0">
             <button onclick="switchTab('wallet')" class="flex items-center space-x-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full text-xs hover:border-emerald-500 transition shadow-sm">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="headerWalletAddr" class="font-mono text-slate-700 hidden md:inline">0x71...84a2</span>
+                <span id="headerWalletAddr" class="font-mono text-slate-700 hidden md:inline">PI71...84A2</span>
                 <span class="text-emerald-600 font-semibold" id="headerBalance">1,250.00 Pi</span>
             </button>
         </div>
@@ -93,13 +93,13 @@
                     <span><i class="fa-solid fa-briefcase w-6 text-cyan-600"></i> Dịch Vụ & Lao Động</span>
                 </a>
                 <a href="#" data-sidebar-key="crypto" onclick="navigateSidebarItem('crypto', event)" class="flex flex-col p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition">
-                    <span class="flex items-center"><i class="fa-solid fa-coins w-6 text-yellow-500"></i> Crypto & Tài Sản Số</span>
+                    <span class="flex items-center"><i class="fa-solid fa-coins w-6 text-yellow-500"></i> Hệ Sinh Thái Pi</span>
                     <span class="text-[11px] text-sky-600 break-all pl-6 mt-0.5">https://nguyenngocbao019-tech.github.io/HTTP-.1.11x418/</span>
                 </a>
             </div>
             <div class="border-t border-slate-200 pt-4 space-y-2">
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hệ Thống Quản Lý</span>
-                <button data-sidebar-key="wallet" onclick="navigateSidebarItem('wallet', event)" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-wallet mr-2 text-emerald-600"></i> Ví Đa Chuỗi Web3</button>
+                <button data-sidebar-key="wallet" onclick="navigateSidebarItem('wallet', event)" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-wallet mr-2 text-emerald-600"></i> Ví Pi Network</button>
                 <button data-sidebar-key="orders" onclick="navigateSidebarItem('orders', event)" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-receipt mr-2 text-blue-500"></i> Quản Lý Ký Quỹ & Đơn Hàng</button>
                 <button data-sidebar-key="settings" onclick="navigateSidebarItem('settings', event)" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-100 text-slate-700 transition"><i class="fa-solid fa-gear mr-2 text-slate-500"></i> Cài Đặt Hệ Thống</button>
             </div>
@@ -113,11 +113,11 @@
         <section id="tab-home" class="space-y-6">
             <div class="bg-gradient-to-r from-sky-50 via-amber-50 to-purple-50 border border-slate-200 rounded-2xl p-6 shadow-sm relative overflow-hidden">
                 <div class="relative z-10 space-y-4">
-                    <div class="inline-flex items-center space-x-2 bg-white/90 border border-slate-200 px-3 py-1 rounded-full text-emerald-700 text-xs font-medium shadow-sm">
-                        <i class="fa-solid fa-globe"></i> <span>Bảng Tin Công Khai Toàn Cầu (Public Feed)</span>
+                    <div class="inline-flex items-center space-x-2 bg-white/90 border border-emerald-200 px-3 py-1 rounded-full text-emerald-700 text-xs font-semibold shadow-sm">
+                        <i class="fa-solid fa-circle-check"></i> <span>Giao Dịch Thuần Pi (5 Pi – 9 Pi) • Không Tiền Fiat</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Trung Tâm Giao Dịch Đăng Bài Công Khai</h2>
-                    <p class="text-slate-600 text-sm max-w-2xl">Mọi tin đăng sản phẩm mới đều được đồng bộ công khai để mọi người truy cập đều có thể xem và giao dịch an toàn.</p>
+                    <p class="text-slate-600 text-sm max-w-2xl">Tuân thủ chuẩn Pi Network: Toàn bộ danh mục sản phẩm chỉ định giá và thanh toán trực tiếp bằng đồng Pi (từ 5 Pi đến 9 Pi), không sử dụng tiền pháp định.</p>
                     
                     <div class="flex flex-col sm:flex-row gap-2 pt-2">
                         <div class="relative flex-1">
@@ -134,12 +134,13 @@
                             <option value="Trắng">Màu Trắng</option>
                             <option value="Đen">Màu Đen</option>
                         </select>
-                        <select id="currencyFilter" onchange="filterProducts()" class="bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 shadow-sm">
-                            <option value="all">Tất cả tiền tệ</option>
-                            <option value="Pi">Pi Network</option>
-                            <option value="SDA">Sidra (SDA)</option>
-                            <option value="VND">VND (Việt Nam Đồng)</option>
-                            <option value="USD">USD ($)</option>
+                        <select id="priceRangeFilter" onchange="filterProducts()" class="bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-emerald-700 font-semibold focus:outline-none focus:border-emerald-500 shadow-sm">
+                            <option value="all">Tất cả giá (5 – 9 Pi)</option>
+                            <option value="5">5 Pi</option>
+                            <option value="6">6 Pi</option>
+                            <option value="7">7 Pi</option>
+                            <option value="8">8 Pi</option>
+                            <option value="9">9 Pi</option>
                         </select>
                     </div>
                 </div>
@@ -178,12 +179,12 @@
                     </button>
                     <button onclick="filterByCategory('Crypto & Web3')" class="category-btn bg-white border border-slate-200 hover:border-emerald-500 p-4 rounded-xl text-center transition group shadow-sm hover:shadow-md">
                         <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center text-xl group-hover:scale-110 transition"><i class="fa-solid fa-coins"></i></div>
-                        <span class="text-xs font-semibold text-slate-800 block">Crypto P2P</span>
+                        <span class="text-xs font-semibold text-slate-800 block">Hệ Sinh Thái Pi</span>
                     </button>
                 </div>
             </div>
 
-            <!-- BỔ SUNG: MỤC CHÍNH XE CỘ ĐỦ MÀU SẮC, ĐẦY ĐỦ & NHIỀU TIỆN ÍCH KHÔNG GIỚI HẠN -->
+            <!-- KHO XE CỘ ĐỦ MÀU SẮC & TIỆN ÍCH -->
             <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-800">
@@ -224,7 +225,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-slate-200 p-6 rounded-2xl shadow-sm">
                 <div>
                     <h2 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-boxes-stacked text-emerald-600 mr-2"></i>Quản Lý Tin Đăng Cá Nhân</h2>
-                    <p class="text-slate-500 text-sm">Các sản phẩm bạn đăng sẽ tự động xuất hiện công khai trên toàn hệ thống.</p>
+                    <p class="text-slate-500 text-sm">Mọi sản phẩm niêm yết từ 5 Pi đến 9 Pi, giao dịch trực tiếp bằng Pi.</p>
                 </div>
                 <button onclick="openPostModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-2.5 rounded-xl text-sm transition shadow-lg shadow-emerald-600/20">
                     <i class="fa-solid fa-plus mr-2"></i> Đăng Bài Công Khai
@@ -233,34 +234,34 @@
             <div id="myListingsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- TAB 3: WEB3 WALLET -->
+        <!-- TAB 3: PI WALLET -->
         <section id="tab-wallet" class="space-y-6 hidden">
             <div class="bg-gradient-to-r from-white to-slate-50 border border-slate-200 p-6 rounded-2xl space-y-6 shadow-sm">
                 <div class="flex items-center justify-between">
                     <div>
-                        <span class="text-xs text-emerald-600 uppercase font-semibold">Ví Kỹ Thuật Số Đa Chuỗi</span>
-                        <h2 class="text-xl font-bold text-slate-900">Quản Lý Địa Chỉ Ví & Tài Sản</h2>
+                        <span class="text-xs text-emerald-600 uppercase font-semibold">Ví Pi Network Chính Thức</span>
+                        <h2 class="text-xl font-bold text-slate-900">Quản Lý Địa Chỉ Ví & Tài Sản Pi</h2>
                     </div>
                     <button onclick="connectNewWallet()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm transition">
-                        <i class="fa-solid fa-link mr-2 text-emerald-600"></i> Thêm / Đổi Ví
+                        <i class="fa-solid fa-link mr-2 text-emerald-600"></i> Đổi Ví Pi
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                        <span class="text-xs text-slate-500">Địa chỉ ví hoạt động</span>
-                        <p class="font-mono text-sm text-emerald-600 font-semibold mt-1" id="walletActiveAddr">0x71b8...84a2</p>
-                        <span class="text-[10px] text-slate-400 mt-2 block">Mạng: Pi Mainnet / Sidra Chain / BSC</span>
+                        <span class="text-xs text-slate-500">Địa chỉ ví Pi hoạt động</span>
+                        <p class="font-mono text-sm text-emerald-600 font-semibold mt-1" id="walletActiveAddr">PI71B8...84A2</p>
+                        <span class="text-[10px] text-slate-400 mt-2 block">Mạng: Pi Mainnet (Không tiền Fiat)</span>
                     </div>
                     <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
                         <span class="text-xs text-slate-500">Tổng Số Dư Khả Dụng</span>
                         <p class="text-lg font-bold text-slate-900 mt-1" id="walletTotalBalance">1,250.00 Pi</p>
-                        <span class="text-[10px] text-emerald-600 mt-2 block"><i class="fa-solid fa-arrow-up"></i> +12.5% tuần này</span>
+                        <span class="text-[10px] text-emerald-600 mt-2 block"><i class="fa-solid fa-shield-halved"></i> Sẵn sàng thanh toán Pi SDK</span>
                     </div>
                     <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex items-center justify-between">
                         <div>
-                            <span class="text-xs text-slate-500">Mã QR Thanh Toán</span>
-                            <p class="text-xs font-medium text-slate-800 mt-1">Quét nhận tiền trực tiếp</p>
+                            <span class="text-xs text-slate-500">Mã QR Ví Pi</span>
+                            <p class="text-xs font-medium text-slate-800 mt-1">Quét nhận Pi trực tiếp</p>
                         </div>
                         <div class="w-12 h-12 bg-slate-900 rounded-lg p-1 flex items-center justify-center text-white font-bold text-xs">
                             <i class="fa-solid fa-qrcode text-xl text-emerald-400"></i>
@@ -273,8 +274,8 @@
         <!-- TAB 4: ORDERS -->
         <section id="tab-orders" class="space-y-6 hidden">
             <div class="bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-sm">
-                <h2 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-receipt text-blue-500 mr-2"></i>Quản Lý Đơn Hàng & Ký Quỹ Escrow</h2>
-                <p class="text-slate-500 text-sm">Theo dõi các giao dịch mua bán toàn cầu.</p>
+                <h2 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-receipt text-blue-500 mr-2"></i>Quản Lý Đơn Hàng & Ký Quỹ Pi Escrow</h2>
+                <p class="text-slate-500 text-sm">Theo dõi các giao dịch mua bán thanh toán 100% bằng Pi.</p>
             </div>
         </section>
 
@@ -282,6 +283,9 @@
         <section id="tab-settings" class="space-y-6 hidden">
             <div class="bg-white border border-slate-200 p-6 rounded-2xl space-y-6 shadow-sm">
                 <h2 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-gear text-slate-500 mr-2"></i>Cài Đặt Hệ Thống</h2>
+                <p class="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+                    <i class="fa-solid fa-circle-check mr-1.5"></i> Chế độ tuân thủ Pi Core Team đang bật: Chỉ cho phép đơn vị <strong>Pi</strong> trong khoảng <strong>5 Pi – 9 Pi</strong>, vô hiệu hóa toàn bộ tiền pháp định (Fiat).
+                </p>
             </div>
         </section>
 
@@ -291,7 +295,7 @@
     <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2 z-40 flex items-center justify-around shadow-lg">
         <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center text-emerald-600 transition" id="nav-btn-home">
             <i class="fa-solid fa-store text-lg"></i>
-            <span class="text-[10px] mt-1 font-medium">Chợ</span>
+            <span class="text-[10px] mt-1 font-medium">Chợ Pi</span>
         </button>
         <button onclick="switchTab('listings')" class="nav-btn flex flex-col items-center text-slate-400 hover:text-slate-700 transition" id="nav-btn-listings">
             <i class="fa-solid fa-boxes-stacked text-lg"></i>
@@ -307,7 +311,7 @@
 
         <button onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center text-slate-400 hover:text-slate-700 transition" id="nav-btn-wallet">
             <i class="fa-solid fa-wallet text-lg"></i>
-            <span class="text-[10px] mt-1 font-medium">Ví Web3</span>
+            <span class="text-[10px] mt-1 font-medium">Ví Pi</span>
         </button>
         <button onclick="switchTab('settings')" class="nav-btn flex flex-col items-center text-slate-400 hover:text-slate-700 transition" id="nav-btn-settings">
             <i class="fa-solid fa-gear text-lg"></i>
@@ -339,23 +343,18 @@
                             <option value="Nông Sản & Hàng Sỉ">Nông Sản & Hàng Sỉ</option>
                             <option value="Chợ Tạp Hóa">Chợ Tạp Hóa</option>
                             <option value="Dịch Vụ & Việc Làm">Dịch Vụ & Việc Làm</option>
-                            <option value="Crypto & Web3">Crypto & Web3</option>
+                            <option value="Crypto & Web3">Hệ Sinh Thái Pi</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 mb-1">Loại Tiền Tệ</label>
-                        <select id="pCurrency" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500">
-                            <option value="Pi">Pi (Pi Network)</option>
-                            <option value="SDA">SDA (Sidra)</option>
-                            <option value="VND">VND (Việt Nam Đồng)</option>
-                            <option value="USD">USD ($)</option>
-                        </select>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">Đơn Vị Tiền Tệ (Thuần Pi)</label>
+                        <input type="text" id="pCurrency" value="Pi" readonly class="w-full bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2.5 text-emerald-700 font-bold cursor-not-allowed">
                     </div>
                 </div>
                 <div class="grid grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 mb-1">Mức Giá Thực Tế</label>
-                        <input type="text" id="pPrice" required placeholder="Ví dụ: 12,500 hoặc 7.5 Tỷ" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500">
+                        <label class="block text-xs font-medium text-slate-600 mb-1">Giá Pi (Từ 5 đến 9 Pi)</label>
+                        <input type="number" id="pPrice" min="5" max="9" step="0.1" required placeholder="5 - 9" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-emerald-500">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Màu Sắc</label>
@@ -367,8 +366,8 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Địa Chỉ Ví Nhận Tiền / Thanh Toán (Wallet Address)</label>
-                    <input type="text" id="pWalletAddr" required placeholder="Nhập địa chỉ ví nhận thanh toán (0x... hoặc Pi Wallet)..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500 font-mono text-xs">
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Địa Chỉ Ví Pi Nhận Thanh Toán (Pi Wallet Address)</label>
+                    <input type="text" id="pWalletAddr" required placeholder="Nhập địa chỉ ví Pi nhận thanh toán..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:border-emerald-500 font-mono text-xs">
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Tải Hình Ảnh Sản Phẩm Lên (Không giới hạn số lượng & định dạng)</label>
@@ -387,25 +386,38 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT APPLICATION LOGIC WITH PUBLIC STORAGE SYNC -->
+    <!-- JAVASCRIPT APPLICATION LOGIC WITH PUBLIC STORAGE SYNC (100% PI ONLY: 5 - 9 PI) -->
     <script>
         let defaultProducts = [
-            { id: 1, name: 'Ferrari 488 Spider V8', category: 'Xe Cộ', color: 'Đỏ', price: '7.8 Tỷ', currency: 'VND', location: 'Hồ Chí Minh', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe thể thao màu đỏ, giá thực tế, giấy tờ chính hãng, tiện ích Camera 360 & nâng gầm.' },
-            { id: 2, name: 'Toyota Land Cruiser VXR 3.5L', category: 'Xe Cộ', color: 'Trắng', price: '4.2 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x99a1...12c4', images: ['https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80'], desc: 'Xe mới 100%, màu trắng ngọc trai, full option, Ghế Massage, tủ lạnh mini, giao ngay.' },
-            { id: 3, name: 'Mercedes-Benz S450 Luxury', category: 'Xe Cộ', color: 'Đen', price: '4.9 Tỷ', currency: 'VND', location: 'Hà Nội', walletAddr: '0x44f2...77e9', images: ['https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80'], desc: 'Đẳng cấp thương gia màu đen, nội thất da cao cấp, Ghế Massage, Camera 360, rèm điện.' },
-            { id: 4, name: 'Porsche Taycan Turbo', category: 'Xe Cộ', color: 'Xanh', price: '5.6 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80'], desc: 'Xe điện màu xanh nổi bật, Sạc nhanh, màn hình giải trí, Camera 360 & hỗ trợ lái.' },
-            { id: 5, name: 'Lamborghini Huracan EVO', category: 'Xe Cộ', color: 'Vàng', price: '13.5 Tỷ', currency: 'VND', location: 'Hồ Chí Minh', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe màu vàng rực rỡ, nhiều chế độ lái, phanh gốm carbon, tiện ích thể thao đầy đủ.' },
-            { id: 6, name: 'McLaren 720S Spider', category: 'Xe Cộ', color: 'Cam', price: '14.2 Tỷ', currency: 'VND', location: 'Đà Nẵng', walletAddr: '0x32d1...65b8', images: ['https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe màu cam cá tính, cửa cánh chim, khung carbon, Camera 360 & tiện ích toàn diện.' },
-            { id: 7, name: 'BMW M4 Competition', category: 'Xe Cộ', color: 'Tím', price: '4.6 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80'], desc: 'Xe thể thao màu tím độc bản, HUD kính lái, Ghế Massage, Camera 360 & tiện ích lái thông minh.' },
-            { id: 8, name: 'Nhà Phố Thương Mại Ninh Kiều', category: 'Bất Động Sản', color: 'Trắng', price: '5.5 Tỷ', currency: 'VND', location: 'Cần Thơ', walletAddr: '0x71b8...84a2', images: ['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80'], desc: 'Sổ hồng riêng, mặt tiền kinh doanh sầm uất.' },
-            { id: 9, name: 'Lư Hương Đồ Cổ Minh Triều', category: 'Đồ Cổ & Đá Quý', color: 'Vàng', price: '350', currency: 'USD', location: 'Hà Nội', walletAddr: '0x88b2...11f3', images: ['https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'], desc: 'Đồ sưu tầm quý hiếm, hoa văn tinh xảo.' },
-            { id: 10, name: 'Gạo Sạch Hữu Cơ Miền Tây 50kg', category: 'Nông Sản & Hàng Sỉ', color: 'Xanh', price: '1,200,000', currency: 'VND', location: 'An Giang', walletAddr: '0x55c3...99a1', images: ['https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'], desc: 'Gạo thơm đặc sản, chuẩn tiêu chuẩn xuất khẩu.' }
+            { id: 1, name: 'Ferrari 488 Spider V8', category: 'Xe Cộ', color: 'Đỏ', price: 9, currency: 'Pi', location: 'Hồ Chí Minh', walletAddr: 'PI71B8...84A2', images: ['https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe thể thao màu đỏ, giao dịch thuần Pi, giấy tờ chính hãng, tiện ích Camera 360 & nâng gầm.' },
+            { id: 2, name: 'Toyota Land Cruiser VXR 3.5L', category: 'Xe Cộ', color: 'Trắng', price: 7, currency: 'Pi', location: 'Cần Thơ', walletAddr: 'PI99A1...12C4', images: ['https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80'], desc: 'Xe mới 100%, màu trắng ngọc trai, full option, Ghế Massage, tủ lạnh mini, giao ngay bằng Pi.' },
+            { id: 3, name: 'Mercedes-Benz S450 Luxury', category: 'Xe Cộ', color: 'Đen', price: 8, currency: 'Pi', location: 'Hà Nội', walletAddr: 'PI44F2...77E9', images: ['https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80'], desc: 'Đẳng cấp thương gia màu đen, nội thất da cao cấp, Ghế Massage, Camera 360, rèm điện.' },
+            { id: 4, name: 'Porsche Taycan Turbo', category: 'Xe Cộ', color: 'Xanh', price: 8.5, currency: 'Pi', location: 'Cần Thơ', walletAddr: 'PI71B8...84A2', images: ['https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80'], desc: 'Xe điện màu xanh nổi bật, Sạc nhanh, màn hình giải trí, Camera 360 & hỗ trợ lái.' },
+            { id: 5, name: 'Lamborghini Huracan EVO', category: 'Xe Cộ', color: 'Vàng', price: 9, currency: 'Pi', location: 'Hồ Chí Minh', walletAddr: 'PI71B8...84A2', images: ['https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe màu vàng rực rỡ, nhiều chế độ lái, phanh gốm carbon, tiện ích thể thao đầy đủ.' },
+            { id: 6, name: 'McLaren 720S Spider', category: 'Xe Cộ', color: 'Cam', price: 9, currency: 'Pi', location: 'Đà Nẵng', walletAddr: 'PI32D1...65B8', images: ['https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=600&q=80'], desc: 'Siêu xe màu cam cá tính, cửa cánh chim, khung carbon, Camera 360 & tiện ích toàn diện.' },
+            { id: 7, name: 'BMW M4 Competition', category: 'Xe Cộ', color: 'Tím', price: 7.5, currency: 'Pi', location: 'Cần Thơ', walletAddr: 'PI71B8...84A2', images: ['https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80'], desc: 'Xe thể thao màu tím độc bản, HUD kính lái, Ghế Massage, Camera 360 & tiện ích lái thông minh.' },
+            { id: 8, name: 'Nhà Phố Thương Mại Ninh Kiều', category: 'Bất Động Sản', color: 'Trắng', price: 9, currency: 'Pi', location: 'Cần Thơ', walletAddr: 'PI71B8...84A2', images: ['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80'], desc: 'Sổ hồng riêng, mặt tiền kinh doanh sầm uất, trao đổi trực tiếp bằng Pi.' },
+            { id: 9, name: 'Lư Hương Đồ Cổ Minh Triều', category: 'Đồ Cổ & Đá Quý', color: 'Vàng', price: 6, currency: 'Pi', location: 'Hà Nội', walletAddr: 'PI88B2...11F3', images: ['https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'], desc: 'Đồ sưu tầm quý hiếm, hoa văn tinh xảo.' },
+            { id: 10, name: 'Gạo Sạch Hữu Cơ Miền Tây 50kg', category: 'Nông Sản & Hàng Sỉ', color: 'Xanh', price: 5, currency: 'Pi', location: 'An Giang', walletAddr: 'PI55C3...99A1', images: ['https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'], desc: 'Gạo thơm đặc sản, chuẩn tiêu chuẩn xuất khẩu.' }
         ];
 
-        let products = JSON.parse(localStorage.getItem('globalx_public_products')) || defaultProducts;
+        // Chuẩn hóa giá trong khoảng 5 Pi - 9 Pi và ép buộc đơn vị Pi
+        function clampPiPrice(val) {
+            const num = parseFloat(val);
+            if (isNaN(num) || num < 5) return 5;
+            if (num > 9) return 9;
+            return Math.round(num * 10) / 10;
+        }
+
+        let storedProducts = JSON.parse(localStorage.getItem('globalx_pi_only_products'));
+        let products = (storedProducts && storedProducts.length > 0 ? storedProducts : defaultProducts).map(item => ({
+            ...item,
+            price: clampPiPrice(item.price),
+            currency: 'Pi'
+        }));
+
         let currentFilterCategory = 'all';
 
-        // Cấu hình nối/điều hướng cho các mục ở menu bên trái
         const sidebarLinksConfig = {
             all:      { category: 'all', url: '', target: '_self' },
             bds:      { category: 'Bất Động Sản', url: '', target: '_self' },
@@ -443,17 +455,12 @@
             }
         }
 
-        function bindSidebarUrl(key, url, newTab = false) {
-            if (!sidebarLinksConfig[key]) return;
-            sidebarLinksConfig[key].url = url || '';
-            sidebarLinksConfig[key].target = newTab ? '_blank' : '_self';
-        }
-
         window.onload = function() {
             const savedAvatar = localStorage.getItem('globalx_app_avatar');
             if (savedAvatar) {
                 document.getElementById('appAvatarImg').src = savedAvatar;
             }
+            saveToPublicStorage();
             renderProducts();
             renderMyListings();
             updateCounts();
@@ -461,7 +468,7 @@
 
         function saveToPublicStorage() {
             try {
-                localStorage.setItem('globalx_public_products', JSON.stringify(products));
+                localStorage.setItem('globalx_pi_only_products', JSON.stringify(products));
             } catch (err) {
                 console.warn('Không thể lưu vào localStorage:', err);
             }
@@ -517,7 +524,6 @@
             renderProducts();
         }
 
-        // Tải ảnh đại diện không kén ảnh
         function updateAppAvatar(event) {
             const file = event.target.files[0];
             if (file) {
@@ -534,190 +540,4 @@
         }
 
         function renderProducts() {
-            const grid = document.getElementById('productGrid');
-            const keyword = document.getElementById('searchInput').value.toLowerCase();
-            const currencyVal = document.getElementById('currencyFilter').value;
-            const colorVal = document.getElementById('colorFilter') ? document.getElementById('colorFilter').value : 'all';
-
-            const filtered = products.filter(p => {
-                const matchCat = currentFilterCategory === 'all' || p.category === currentFilterCategory;
-                const itemColor = (p.color || '').toLowerCase();
-                const matchColor = colorVal === 'all' || itemColor.includes(colorVal.toLowerCase()) || p.name.toLowerCase().includes(colorVal.toLowerCase()) || p.desc.toLowerCase().includes(colorVal.toLowerCase());
-                const matchSearch = p.name.toLowerCase().includes(keyword) || p.desc.toLowerCase().includes(keyword) || p.location.toLowerCase().includes(keyword) || itemColor.includes(keyword);
-                const matchCurr = currencyVal === 'all' || p.currency === currencyVal;
-                return matchCat && matchColor && matchSearch && matchCurr;
-            });
-
-            document.getElementById('productCountLabel').innerText = `Hiển thị ${filtered.length} mục`;
-
-            if(filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400"><i class="fa-solid fa-box-open text-3xl mb-2 block"></i> Không tìm thấy sản phẩm công khai nào phù hợp.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(p => {
-                const mainImg = (p.images && p.images.length > 0) ? p.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80';
-                const colorBadge = p.color ? `<span class="absolute top-2.5 right-2.5 bg-white/95 backdrop-blur border border-slate-200 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">${p.color}</span>` : '';
-                return `
-                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-emerald-500/50 transition flex flex-col group shadow-sm">
-                        <div class="relative h-48 overflow-hidden bg-slate-100">
-                            <img src="${mainImg}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <span class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur border border-slate-200 text-emerald-600 text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm">${p.category}</span>
-                            ${colorBadge}
-                            <span class="absolute bottom-2.5 right-2.5 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow">Công Khai</span>
-                        </div>
-                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-sm line-clamp-1 group-hover:text-emerald-600 transition">${p.name}</h4>
-                                <p class="text-xs text-slate-500 mt-1 line-clamp-2">${p.desc}</p>
-                                <span class="text-[10px] font-mono text-slate-400 mt-2 block"><i class="fa-solid fa-wallet mr-1"></i>Ví: ${p.walletAddr || '0x71...84a2'}</span>
-                            </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                                <div>
-                                    <span class="text-xs text-slate-400 block">Giá thực tế</span>
-                                    <span class="font-extrabold text-emerald-600 text-sm">${p.price} ${p.currency}</span>
-                                </div>
-                                <button onclick="alert('Đã kết nối Ký quỹ Escrow toàn cầu cho sản phẩm: ${p.name}')" class="bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 text-xs px-3 py-1.5 rounded-xl transition font-medium">
-                                    Mua Ngay
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderMyListings() {
-            const container = document.getElementById('myListingsContainer');
-            container.innerHTML = products.map(p => {
-                const mainImg = (p.images && p.images.length > 0) ? p.images[0] : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80';
-                return `
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-sm">
-                        <div class="flex space-x-3">
-                            <img src="${mainImg}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 border border-slate-200">
-                            <div class="flex-1 min-w-0">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full">${p.category}</span>
-                                <h4 class="font-bold text-sm text-slate-900 truncate mt-1">${p.name}</h4>
-                                <p class="text-xs text-emerald-600 font-bold">${p.price} ${p.currency}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-                            <span class="text-slate-500"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i>${p.location}</span>
-                            <div class="space-x-2">
-                                <button onclick="editProduct(${p.id})" class="text-amber-600 hover:underline"><i class="fa-solid fa-pen-to-square mr-1"></i>Sửa</button>
-                                <button onclick="deleteProduct(${p.id})" class="text-red-500 hover:underline"><i class="fa-solid fa-trash mr-1"></i>Xóa</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function updateCounts() {
-            document.getElementById('countAll').innerText = products.length;
-        }
-
-        function openPostModal(editId = null) {
-            const modal = document.getElementById('postModal');
-            const title = document.getElementById('modalTitle');
-            document.getElementById('productForm').reset();
-            document.getElementById('editProductId').value = '';
-
-            if(editId) {
-                const item = products.find(p => p.id === editId);
-                if(item) {
-                    title.innerHTML = `<i class="fa-solid fa-pen-to-square text-emerald-600 mr-2"></i>Chỉnh Sửa Bài Đăng (#${item.id})`;
-                    document.getElementById('editProductId').value = item.id;
-                    document.getElementById('pName').value = item.name;
-                    document.getElementById('pCategory').value = item.category;
-                    document.getElementById('pCurrency').value = item.currency;
-                    document.getElementById('pPrice').value = item.price;
-                    document.getElementById('pColor').value = item.color || '';
-                    document.getElementById('pLocation').value = item.location;
-                    document.getElementById('pWalletAddr').value = item.walletAddr || '';
-                    document.getElementById('pDesc').value = item.desc;
-                }
-            } else {
-                title.innerHTML = `<i class="fa-solid fa-circle-plus text-emerald-600 mr-2"></i>Đăng Bài Công Khai Mới`;
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        function closePostModal() {
-            document.getElementById('postModal').classList.add('hidden');
-        }
-
-        function handleProductSubmit(e) {
-            e.preventDefault();
-            const editId = document.getElementById('editProductId').value;
-            
-            const fileInput = document.getElementById('pImageFileInput');
-            let imageList = [];
-
-            if (fileInput.files && fileInput.files.length > 0) {
-                for (let i = 0; i < fileInput.files.length; i++) {
-                    imageList.push(URL.createObjectURL(fileInput.files[i]));
-                }
-            } else {
-                imageList = ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80'];
-            }
-
-            const newItem = {
-                id: editId ? parseInt(editId) : Date.now(),
-                name: document.getElementById('pName').value,
-                category: document.getElementById('pCategory').value,
-                color: document.getElementById('pColor').value.trim(),
-                currency: document.getElementById('pCurrency').value,
-                price: document.getElementById('pPrice').value,
-                location: document.getElementById('pLocation').value,
-                walletAddr: document.getElementById('pWalletAddr').value,
-                images: imageList,
-                desc: document.getElementById('pDesc').value
-            };
-
-            if(editId) {
-                const index = products.findIndex(p => p.id === parseInt(editId));
-                if(index !== -1) {
-                    if (imageList.length === 1 && fileInput.files.length === 0) {
-                        newItem.images = products[index].images;
-                    }
-                    products[index] = newItem;
-                }
-            } else {
-                products.unshift(newItem);
-            }
-
-            saveToPublicStorage();
-            renderProducts();
-            renderMyListings();
-            updateCounts();
-            closePostModal();
-            alert('Đã đăng bài công khai thành công! Mọi người trên hệ thống đều có thể xem.');
-        }
-
-        function editProduct(id) {
-            openPostModal(id);
-        }
-
-        function deleteProduct(id) {
-            if(confirm('Bạn có chắc chắn muốn xóa bài đăng này không?')) {
-                products = products.filter(p => p.id !== id);
-                saveToPublicStorage();
-                renderProducts();
-                renderMyListings();
-                updateCounts();
-            }
-        }
-
-        function connectNewWallet() {
-            const newAddr = prompt("Nhập địa chỉ ví Web3 / Pi / Sidra của bạn:", "0x89b...31f9");
-            if(newAddr) {
-                document.getElementById('headerWalletAddr').innerText = newAddr.slice(0, 6) + '...' + newAddr.slice(-4);
-                document.getElementById('walletActiveAddr').innerText = newAddr;
-                alert('Đã kết nối ví thành công!');
-            }
-        }
-    </script>
-</body>
-</html>
+            const grid = document.getElementById('product
